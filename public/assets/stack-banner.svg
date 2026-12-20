@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" fill="none">
+  <rect width="960" height="360" fill="#0F0F0E" />
+  <rect x="14" y="14" width="932" height="332" stroke="#2E2D2A" stroke-width="2" />
+  <!-- Top spec strip -->
+  <line x1="14" y1="62" x2="946" y2="62" stroke="#2E2D2A" stroke-width="1.5" />
+  <rect x="34" y="31" width="12" height="12" fill="#E03C1F" />
+  <text x="58" y="42" fill="#EAE6DF" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="14" font-weight="700" letter-spacing="2">PROJECT ZH-1 // PERSONAL WORKSPACE OS</text>
+  <text x="760" y="42" fill="#848078" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.5">PWA + TAURI V2</text>
+  <!-- Modular app02 icon mark -->
+  <g transform="translate(52, 108)">
+    <rect width="128" height="128" fill="#161614" stroke="#2E2D2A" stroke-width="2" />
+    <rect x="20" y="20" width="38" height="88" fill="#EAE6DF" />
+    <rect x="70" y="20" width="38" height="38" fill="#E03C1F" />
+    <rect x="70" y="70" width="38" height="38" fill="#1F1F1C" stroke="#EAE6DF" stroke-width="3" />
+  </g>
+  <!-- Main title -->
+  <text x="220" y="160" fill="#EAE6DF" font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-size="64" font-weight="900" letter-spacing="2">STACK</text>
+  <text x="222" y="198" fill="#848078" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" letter-spacing="1">Offline-first Notion-style workspace · Web, PWA &amp; Windows .exe</text>
+  <!-- Feature chips -->
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700">
+    <rect x="222" y="226" width="136" height="34" fill="#161614" stroke="#2E2D2A" />
+    <text x="242" y="248" fill="#EAE6DF">NEXT.JS 16</text>
+    <rect x="372" y="226" width="150" height="34" fill="#161614" stroke="#2E2D2A" />
+    <text x="392" y="248" fill="#EAE6DF">FIREBASE 11</text>
+    <rect x="536" y="226" width="166" height="34" fill="#161614" stroke="#E03C1F" />
+    <text x="556" y="248" fill="#E03C1F">TAURI DESKTOP</text>
+    <rect x="716" y="226" width="120" height="34" fill="#161614" stroke="#2E2D2A" />
+    <text x="738" y="248" fill="#EAE6DF">PWA READY</text>
+  </g>
+  <!-- Bottom bar -->
+  <line x1="14" y1="296" x2="946" y2="296" stroke="#2E2D2A" stroke-width="1.5" />
+  <text x="40" y="326" fill="#848078" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.5">TODAY · INBOX · CALENDAR · TASKS · STUDY · NOTES · DATABASES · HABITS</text>
+  <text x="802" y="326" fill="#EAE6DF" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.5">STATUS: 100%</text>
+</svg>

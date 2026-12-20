@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+[data-theme="newsprint"] {
+  --raw-bg-rgb: 234 230 223;
+  --raw-panel-rgb: 223 219 210;
+  --raw-surface-rgb: 210 205 194;
+  --raw-border-rgb: 196 190 178;
+  --raw-muted-rgb: 101 96 90;
+  --raw-paper-rgb: 17 17 16;
+  --raw-accent-rgb: 208 49 20;
+  color-scheme: light;
+}
+
+[data-theme="carbon"] {
+  --raw-bg-rgb: 15 15 14;
+  --raw-panel-rgb: 22 22 20;
+  --raw-surface-rgb: 31 31 28;
+  --raw-border-rgb: 46 45 42;
+  --raw-muted-rgb: 132 128 120;
+  --raw-paper-rgb: 234 230 223;
+  --raw-accent-rgb: 224 60 31;
+  color-scheme: dark;
+}
+
+body {
+  background-color: rgb(var(--raw-bg-rgb));
+  color: rgb(var(--raw-paper-rgb));
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica,
+    Arial, "Noto Sans Thai", "Anuphan", sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgb(var(--raw-bg-rgb));
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--raw-border-rgb));
+}
+
+/* Studio animations matching FeverPitch */
+@keyframes panelSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes backdropFadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes toastSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(-2px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-panel-in {
+  animation: panelSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-pop {
+  animation: modalPopIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-backdrop-in {
+  animation: backdropFadeIn 0.16s ease-out both;
+}
+
+.animate-toast-in {
+  animation: toastSlideIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.btn-tactile {
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease,
+    opacity 0.15s ease;
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(1.5px) scale(0.975);
+}
+
+/* Brutalist flat range slider matching FeverPitch */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: rgb(var(--raw-border-rgb));
+  outline: none;
+  border-radius: 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  background: rgb(var(--raw-paper-rgb));
+  border: 2px solid rgb(var(--raw-bg-rgb));
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: rgb(var(--raw-paper-rgb));
+  border: 2px solid rgb(var(--raw-bg-rgb));
+  border-radius: 0;
+  cursor: pointer;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" fill="none">
+  <rect width="960" height="360" fill="#EAE6DF" />
+  <rect x="14" y="14" width="932" height="332" stroke="#111110" stroke-width="2" />
+  <!-- Top spec strip -->
+  <line x1="14" y1="62" x2="946" y2="62" stroke="#111110" stroke-width="1.5" />
+  <rect x="34" y="28" width="152" height="22" fill="#111110" />
+  <text x="46" y="43" fill="#EAE6DF" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="900" letter-spacing="2">PROJECT ZH-0</text>
+  <text x="204" y="43" fill="#65605A" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" letter-spacing="1.5">FULL-ALBUM EVALUATION STUDIO</text>
+  <text x="748" y="43" fill="#D03114" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700" letter-spacing="1.5">LIVE ON VERCEL</text>
+  <!-- Vinyl record graphic -->
+  <g transform="translate(126, 178)">
+    <circle r="68" fill="#111110" />
+    <circle r="54" stroke="#2E2D2A" stroke-width="1.5" />
+    <circle r="40" stroke="#2E2D2A" stroke-width="1.5" />
+    <circle r="24" fill="#D03114" />
+    <circle r="6" fill="#EAE6DF" />
+  </g>
+  <!-- Main title -->
+  <text x="228" y="160" fill="#111110" font-family="-apple-system, Segoe UI, Roboto, sans-serif" font-size="64" font-weight="900" letter-spacing="1">FEVER PITCH</text>
+  <text x="230" y="198" fill="#65605A" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="18" letter-spacing="0.5">Track-by-track rating, 30s audio preview &amp; IG 9:16 / 4:5 / 1:1 export</text>
+  <!-- Feature chips -->
+  <g font-family="ui-monospace, Menlo, Consolas, monospace" font-size="13" font-weight="700">
+    <rect x="230" y="226" width="136" height="34" fill="#DFDBD2" stroke="#111110" />
+    <text x="250" y="248" fill="#111110">NEXT.JS 16</text>
+    <rect x="380" y="226" width="144" height="34" fill="#DFDBD2" stroke="#111110" />
+    <text x="400" y="248" fill="#111110">ITUNES API</text>
+    <rect x="538" y="226" width="150" height="34" fill="#D03114" />
+    <text x="558" y="248" fill="#EAE6DF">IG SPEC 9:16</text>
+    <rect x="702" y="226" width="150" height="34" fill="#DFDBD2" stroke="#111110" />
+    <text x="720" y="248" fill="#111110">ALBUM-SYNC</text>
+  </g>
+  <!-- Bottom bar -->
+  <line x1="14" y1="296" x2="946" y2="296" stroke="#111110" stroke-width="1.5" />
+  <text x="40" y="326" fill="#65605A" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.5">CARBON · NEWSPRINT · ALBUM-SYNC · LISTENLIST CRATE · TOP CHART COLLAGE</text>
+  <text x="802" y="326" fill="#111110" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="12" font-weight="700" letter-spacing="1.5">STATUS: 100%</text>
+</svg>
