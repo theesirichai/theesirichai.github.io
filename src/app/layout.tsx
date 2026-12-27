@@ -1,32 +1,33 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata } from "next";
+import { Space_Grotesk, JetBrains_Mono, IBM_Plex_Sans_Thai } from "next/font/google";
 import "./globals.css";
-import { PortfolioProvider } from "@/components/PortfolioContext";
-import { AppShell } from "@/components/AppShell";
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+const ibmPlexThai = IBM_Plex_Sans_Thai({
+  subsets: ["thai", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-thai",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: "THEESIRICHAI // Personal Portfolio & Dev Log",
+  title: "THEE LABS",
   description:
-    "พื้นที่เก็บผลงาน บันทึกการพัฒนา และความคืบหน้าโปรเจกต์ของ ธีร์ ดำรงศิริชัย (Thee Dumrongsirichai)",
+    "Personal desktop space of Thee Dumrongsirichai (ที). Student creator from Khon Kaen. Future made me do it.",
 };
-
-export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#0F0F0E" },
-    { media: "(prefers-color-scheme: light)", color: "#EAE6DF" },
-  ],
-  width: "device-width",
-  initialScale: 1,
-};
-
-const THEME_BOOTSTRAP_SCRIPT = `
-(function() {
-  try {
-    var saved = localStorage.getItem("portweb_theme_v3");
-    var theme = (saved === "carbon" || saved === "newsprint") ? saved : "newsprint";
-    document.documentElement.setAttribute("data-theme", theme);
-  } catch (e) {}
-})();
-`;
 
 export default function RootLayout({
   children,
@@ -34,16 +35,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="th" data-theme="newsprint" suppressHydrationWarning>
-      <head>
-        <script
-          dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }}
-        />
-      </head>
-      <body className="min-h-screen bg-raw-bg text-raw-paper selection:bg-raw-paper selection:text-raw-bg">
-        <PortfolioProvider>
-          <AppShell>{children}</AppShell>
-        </PortfolioProvider>
+    <html
+      lang="th"
+      className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} ${ibmPlexThai.variable}`}
+    >
+      <body className="font-sans selection:bg-[var(--ink)] selection:text-[var(--win)]">
+        {children}
       </body>
     </html>
   );
