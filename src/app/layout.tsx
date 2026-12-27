@@ -24,9 +24,34 @@ const ibmPlexThai = IBM_Plex_Sans_Thai({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://theesirichai.github.io"),
   title: "THEE LABS",
   description:
     "Personal desktop space of Thee Dumrongsirichai (ที). Student creator from Khon Kaen. Future made me do it.",
+  openGraph: {
+    title: "THEE LABS",
+    description:
+      "Student creator from Khon Kaen — Future made me do it.",
+    url: "https://theesirichai.github.io",
+    siteName: "THEE LABS",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "THEE LABS — Personal Desktop Space",
+      },
+    ],
+    locale: "th_TH",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "THEE LABS",
+    description:
+      "Student creator from Khon Kaen — Future made me do it.",
+    images: ["/og-image.png"],
+  },
 };
 
 export default function RootLayout({

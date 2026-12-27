@@ -2,6 +2,21 @@
 
 import React, { useEffect, useState } from "react";
 import { RotateCcw } from "lucide-react";
+import type { User } from "firebase/auth";
+import {
+  isAdminEmail,
+  loginWithEmail,
+  loginWithGoogle,
+  logoutUser,
+  removeContactMessage,
+  saveNotesConfig,
+  saveNowConfig,
+  sendContactMessage,
+  subscribeAuth,
+  subscribeMessages,
+  subscribeNotesConfig,
+  subscribeNowConfig,
+} from "@/lib/firebase";
 import {
   INITIAL_NOTES,
   INITIAL_NOW,
@@ -84,6 +99,8 @@ export function DesktopShell() {
   const [messages, setMessages] = useState<SavedMessage[]>([]);
   const [clock, setClock] = useState("2026-12-27 · 17:33 ICT");
   const [hashReady, setHashReady] = useState(false);
+  const [user, setUser] = useState<User | null>(null);
+  const isAdmin = Boolean(user && isAdminEmail(user.email));
 
   // Open deep-linked window from URL hash on initial load / back-forward
   useEffect(() => {
@@ -160,19 +177,27 @@ export function DesktopShell() {
     }
   }, [hashReady, activeId, windows, selectedProject]);
 
-  // Load persisted state
+  // Subscribe to Firebase Auth & public live Now / Field Notes
   useEffect(() => {
-    try {
-      const savedNow = localStorage.getItem(STORAGE_KEYS.now);
-      if (savedNow) setNowState(JSON.parse(savedNow));
-      const savedNotes = localStorage.getItem(STORAGE_KEYS.notes);
-      if (savedNotes) setNotes(JSON.parse(savedNotes));
-      const savedMessages = localStorage.getItem(STORAGE_KEYS.messages);
-      if (savedMessages) setMessages(JSON.parse(savedMessages));
-    } catch {
-      // ignore storage errors
-    }
+    const unsubAuth = subscribeAuth((u) => setUser(u));
+    const unsubNow = subscribeNowConfig((data) => setNowState(data));
+    const unsubNotes = subscribeNotesConfig((data) => setNotes(data));
+    return () => {
+      unsubAuth();
+      unsubNow();
+      unsubNotes();
+    };
   }, []);
+
+  // Subscribe to real Firestore Inbox only when signed in as Admin
+  useEffect(() => {
+    if (!isAdmin) {
+      setMessages([]);
+      return;
+    }
+    const unsubMsgs = subscribeMessages((list) => setMessages(list));
+    return () => unsubMsgs();
+  }, [isAdmin]);
 
   // Live Bangkok ICT clock
   useEffect(() => {
@@ -295,68 +320,39 @@ export function DesktopShell() {
     focusWindow("projectDetail");
   };
 
-  const handleSaveNow = (next: NowState) => {
+  const handleSaveNow = async (next: NowState) => {
     setNowState(next);
-    try {
-      localStorage.setItem(STORAGE_KEYS.now, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
+    await saveNowConfig(next);
   };
 
-  const handleAddNote = (input: Omit<FieldNote, "id" | "date" | "custom">) => {
+  const handleAddNote = async (
+    input: Omit<FieldNote, "id" | "date" | "custom">
+  ) => {
     const entry: FieldNote = {
-      id: `custom-${Date.now()}`,
+      id: `note-${Date.now()}`,
       date: new Date().toISOString().slice(0, 10),
       custom: true,
       ...input,
     };
     const next = [entry, ...notes];
     setNotes(next);
-    try {
-      localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
+    await saveNotesConfig(next);
   };
 
-  const handleDeleteNote = (id: string) => {
+  const handleDeleteNote = async (id: string) => {
     const next = notes.filter((n) => n.id !== id);
     setNotes(next);
-    try {
-      localStorage.setItem(STORAGE_KEYS.notes, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
+    await saveNotesConfig(next);
   };
 
-  const handleSendMessage = (input: Omit<SavedMessage, "id" | "createdAt">) => {
-    const now = new Date();
-    const entry: SavedMessage = {
-      id: `msg-${Date.now()}`,
-      createdAt: `${now.toISOString().slice(0, 10)} ${now.toLocaleTimeString(
-        "en-GB",
-        { hour: "2-digit", minute: "2-digit" }
-      )}`,
-      ...input,
-    };
-    const next = [entry, ...messages];
-    setMessages(next);
-    try {
-      localStorage.setItem(STORAGE_KEYS.messages, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
+  const handleSendMessage = async (
+    input: Omit<SavedMessage, "id" | "createdAt">
+  ) => {
+    await sendContactMessage(input);
   };
 
-  const handleDeleteMessage = (id: string) => {
-    const next = messages.filter((m) => m.id !== id);
-    setMessages(next);
-    try {
-      localStorage.setItem(STORAGE_KEYS.messages, JSON.stringify(next));
-    } catch {
-      // ignore
-    }
+  const handleDeleteMessage = async (id: string) => {
+    await removeContactMessage(id);
   };
 
   const resetDesk = () => {
@@ -528,7 +524,11 @@ export function DesktopShell() {
             onMove={(x, y) => moveWindow("now", x, y)}
             onResize={(w, h) => resizeWindow("now", w, h)}
           >
-            <NowView nowState={nowState} onSaveNow={handleSaveNow} />
+            <NowView
+              nowState={nowState}
+              isAdmin={isAdmin}
+              onSaveNow={handleSaveNow}
+            />
           </OsWindow>
         )}
 
@@ -574,6 +574,7 @@ export function DesktopShell() {
           >
             <NotesView
               notes={notes}
+              isAdmin={isAdmin}
               onAddNote={handleAddNote}
               onDeleteNote={handleDeleteNote}
             />
@@ -598,8 +599,17 @@ export function DesktopShell() {
           >
             <ContactView
               messages={messages}
+              isAdmin={isAdmin}
+              adminEmail={user?.email}
               onSendMessage={handleSendMessage}
               onDeleteMessage={handleDeleteMessage}
+              onLoginGoogle={async () => {
+                await loginWithGoogle();
+              }}
+              onLoginEmail={async (e, p) => {
+                await loginWithEmail(e, p);
+              }}
+              onLogout={logoutUser}
             />
           </OsWindow>
         )}
@@ -680,7 +690,11 @@ export function DesktopShell() {
 
         <div id="m-now">
           <MobileWindowCard code="02" title="Now — Live Index">
-            <NowView nowState={nowState} onSaveNow={handleSaveNow} />
+            <NowView
+              nowState={nowState}
+              isAdmin={isAdmin}
+              onSaveNow={handleSaveNow}
+            />
           </MobileWindowCard>
         </div>
 
@@ -712,6 +726,7 @@ export function DesktopShell() {
           <MobileWindowCard code="04" title="Field Notes">
             <NotesView
               notes={notes}
+              isAdmin={isAdmin}
               onAddNote={handleAddNote}
               onDeleteNote={handleDeleteNote}
             />
@@ -737,8 +752,17 @@ export function DesktopShell() {
           <MobileWindowCard code="05" title="Connect & Inbox">
             <ContactView
               messages={messages}
+              isAdmin={isAdmin}
+              adminEmail={user?.email}
               onSendMessage={handleSendMessage}
               onDeleteMessage={handleDeleteMessage}
+              onLoginGoogle={async () => {
+                await loginWithGoogle();
+              }}
+              onLoginEmail={async (e, p) => {
+                await loginWithEmail(e, p);
+              }}
+              onLogout={logoutUser}
             />
           </MobileWindowCard>
         </div>
@@ -790,8 +814,15 @@ export function DesktopShell() {
           )}
         </div>
 
-        <div className="text-[var(--muted)] tabular-nums shrink-0 pl-3">
-          DRAG · RESIZE · ESC CLOSE
+        <div className="flex items-center gap-3 text-[var(--muted)] tabular-nums shrink-0 pl-3">
+          <span>DRAG · RESIZE · ESC</span>
+          <button
+            type="button"
+            onClick={() => focusWindow("contact")}
+            className="swiss-btn px-1.5 py-0.5 border border-[var(--border-soft)] hover:border-[var(--ink)] font-bold uppercase text-[9.5px] text-[var(--ink)]"
+          >
+            {isAdmin ? "ADMIN ON" : "ADMIN"}
+          </button>
         </div>
       </footer>
     </div>
