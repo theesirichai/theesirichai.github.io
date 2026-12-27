@@ -197,6 +197,8 @@ export const MOCK_PROJECTS: MockProject[] = [
     stack: ["Web App", "Prototype"],
     honestNote:
       "ลองใช้จริงครั้งเดียวตอนไปเที่ยวภูผาม่านแล้วรู้เลยว่ามันยังไม่ค่อยตอบโจทย์ ตอนแรกตั้งใจรีดีไซน์ต่อ แต่สุดท้ายก็พับไปก่อน",
+    url: "https://tpu-phuthana-flow.vercel.app/",
+    image: "/projects/phuthanaflow.png",
     artwork: "flow",
   },
 ];
