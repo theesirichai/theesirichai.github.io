@@ -123,6 +123,23 @@ body {
   animation: swiss-pulse 2.8s ease-in-out infinite;
 }
 
+@keyframes deck-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.deck-spin {
+  animation: deck-spin 11s linear infinite;
+}
+
+.deck-spin-paused {
+  animation-play-state: paused;
+}
+
 /* Classic crisp scrollbars */
 .swiss-scroll::-webkit-scrollbar {
   width: 10px;

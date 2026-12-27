@@ -97,6 +97,16 @@ export function ManifestoBadgeIcon() {
   );
 }
 
+export function DiscDeckIcon() {
+  return (
+    <svg viewBox="0 0 40 40" className="w-9 h-9" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <rect x="5" y="5" width="30" height="30" fill="var(--win)" />
+      <circle cx="20" cy="20" r="10.5" fill="var(--win-alt)" />
+      <circle cx="20" cy="20" r="3.5" fill="var(--accent)" stroke="var(--ink)" strokeWidth="1.2" />
+    </svg>
+  );
+}
+
 export function ProjectArtwork({ kind }: { kind: MockProject["artwork"] }) {
   if (kind === "feverpitch") {
     return (

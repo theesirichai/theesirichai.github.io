@@ -29,6 +29,7 @@ import {
 } from "@/data/mock";
 import {
   BrandMark,
+  DiscDeckIcon,
   DiskIcon,
   DocIcon,
   FolderIcon,
@@ -38,6 +39,7 @@ import {
   TrashIcon,
 } from "./OsIcons";
 import { MobileWindowCard, OsWindow } from "./OsWindow";
+import { TapeDeckView } from "./TapeDeckView";
 import {
   AboutView,
   ArchiveView,
@@ -68,6 +70,7 @@ const NAV_ITEMS: { id: WindowId; code: string; label: string }[] = [
   { id: "notes", code: "04", label: "Notes" },
   { id: "contact", code: "05", label: "Connect" },
   { id: "archive", code: "06", label: "Archive" },
+  { id: "music", code: "07", label: "Tape Deck" },
   { id: "manifesto", code: "D0", label: "Draft 00" },
 ];
 
@@ -85,6 +88,7 @@ const INITIAL_WINDOWS: Record<WindowId, WindowState> = {
   about: { open: false, minimized: false, x: 220, y: 120, w: 580, h: 470, z: 3 },
   contact: { open: false, minimized: false, x: 290, y: 138, w: 440, z: 3 },
   archive: { open: false, minimized: false, x: 180, y: 110, w: 460, h: 340, z: 3 },
+  music: { open: false, minimized: false, x: 210, y: 92, w: 420, h: 430, z: 7 },
   manifesto: { open: false, minimized: false, x: 250, y: 100, w: 430, h: 410, z: 7 },
   projectDetail: { open: false, minimized: false, x: 250, y: 88, w: 500, h: 520, z: 7 },
 };
@@ -385,6 +389,7 @@ export function DesktopShell() {
     { id: "about", label: "Profile", icon: <DocIcon /> },
     { id: "notes", label: "Field Notes", icon: <NoteIcon /> },
     { id: "contact", label: "Connect", icon: <MailIcon /> },
+    { id: "music", label: "Tape Deck", icon: <DiscDeckIcon /> },
     { id: "manifesto", label: "Draft 00", icon: <ManifestoBadgeIcon /> },
     { id: "archive", label: "Archive", icon: <TrashIcon /> },
   ];
@@ -634,6 +639,28 @@ export function DesktopShell() {
           </OsWindow>
         )}
 
+        {windows.music.open && !windows.music.minimized && (
+          <OsWindow
+            code="07"
+            title="Tape Deck"
+            x={windows.music.x}
+            y={windows.music.y}
+            width={windows.music.w}
+            height={windows.music.h}
+            minWidth={340}
+            minHeight={280}
+            zIndex={windows.music.z}
+            isActive={activeId === "music"}
+            onFocus={() => focusWindow("music")}
+            onMinimize={() => minimizeWindow("music")}
+            onClose={() => closeWindow("music")}
+            onMove={(x, y) => moveWindow("music", x, y)}
+            onResize={(w, h) => resizeWindow("music", w, h)}
+          >
+            <TapeDeckView />
+          </OsWindow>
+        )}
+
         {windows.manifesto.open && !windows.manifesto.minimized && (
           <OsWindow
             code="D0"
@@ -764,6 +791,12 @@ export function DesktopShell() {
               }}
               onLogout={logoutUser}
             />
+          </MobileWindowCard>
+        </div>
+
+        <div id="m-music">
+          <MobileWindowCard code="07" title="Tape Deck">
+            <TapeDeckView />
           </MobileWindowCard>
         </div>
 

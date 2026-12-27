@@ -7,6 +7,7 @@ export type WindowId =
   | "contact"
   | "archive"
   | "manifesto"
+  | "music"
   | "projectDetail";
 
 export interface MockProject {
@@ -24,6 +25,7 @@ export interface MockProject {
   url?: string;
   github?: string;
   instagram?: string;
+  image?: string;
   artwork: "feverpitch" | "monograph" | "phuthana" | "zeza" | "flow";
 }
 
@@ -111,6 +113,7 @@ export const MOCK_PROJECTS: MockProject[] = [
       "เริ่มจากความรู้สึกเบื่อแอปเพลงที่เน้นแต่เพลย์ลิสต์ เลยอยากสร้างพื้นที่ที่ทำให้การฟังทั้งอัลบั้มยังมีความหมายเหมือนถือปกแผ่นเสียง",
     url: "https://feverpitch-rho.vercel.app",
     github: "https://github.com/theesirichai/fever-pitch-zh0-core",
+    image: "/projects/feverpitch.png",
     artwork: "feverpitch",
   },
   {
@@ -151,6 +154,7 @@ export const MOCK_PROJECTS: MockProject[] = [
     honestNote:
       "ทำเว็บจริงจังครั้งแรกเลย ตอนนั้นยังงง ๆ แต่ก็ดีใจที่ได้เริ่มทำจนอัปขึ้นเน็ตได้จริง แล้วก็พับไปตามเวลา",
     url: "https://theesirichai.github.io/teamphuthana.github.io/",
+    image: "/projects/teamphuthana.png",
     artwork: "phuthana",
   },
   {
@@ -173,6 +177,7 @@ export const MOCK_PROJECTS: MockProject[] = [
     url: "https://zeza-clothing.vercel.app/",
     github: "https://github.com/theesirichai/zeza-clothing",
     instagram: "https://www.instagram.com/zeza_brandn",
+    image: "/projects/zeza.png",
     artwork: "zeza",
   },
   {

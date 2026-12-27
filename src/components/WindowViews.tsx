@@ -405,8 +405,17 @@ export function ProjectsView({
 
                 {/* Swiss Hairline Spec Frame */}
                 <div className="swiss-spec-frame">
-                  <div className="swiss-spec-inner aspect-[20/9]">
-                    <ProjectArtwork kind={project.artwork} />
+                  <div className="swiss-spec-inner aspect-[20/10]">
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="w-full h-full object-cover object-top block"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <ProjectArtwork kind={project.artwork} />
+                    )}
                   </div>
                 </div>
 
@@ -450,8 +459,16 @@ export function ProjectDetailView({ project }: { project: MockProject }) {
       </div>
 
       <div className="swiss-spec-frame">
-        <div className="swiss-spec-inner aspect-[20/9]">
-          <ProjectArtwork kind={project.artwork} />
+        <div className="swiss-spec-inner aspect-[16/9]">
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={project.title}
+              className="w-full h-full object-cover object-top block"
+            />
+          ) : (
+            <ProjectArtwork kind={project.artwork} />
+          )}
         </div>
       </div>
 
