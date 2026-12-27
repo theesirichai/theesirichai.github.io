@@ -21,13 +21,8 @@ import {
   type Firestore,
   type Unsubscribe,
 } from "firebase/firestore";
-import {
-  INITIAL_NOTES,
-  INITIAL_NOW,
-  type FieldNote,
-  type NowState,
-  type SavedMessage,
-} from "@/data/mock";
+import { INITIAL_NOTES, INITIAL_NOW } from "@/data/defaults";
+import type { FieldNote, NowState, SavedMessage } from "@/types/lab";
 
 // Existing `thee-portfolio` Firebase project (matches backup-v2).
 // Can be overridden via NEXT_PUBLIC_FIREBASE_* env vars.
