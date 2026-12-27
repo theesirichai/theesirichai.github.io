@@ -282,7 +282,7 @@ export function ProjectsView({
   }, [query, statusFilter]);
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[196px_1fr] flex-1 min-h-0">
+    <div className="grid grid-cols-1 md:grid-cols-[196px_1fr] md:grid-rows-[minmax(0,1fr)] flex-1 min-h-0 md:h-full">
       {/* Left Fixed Specification Rail */}
       <aside className="p-4 border-b md:border-b-0 md:border-r border-[var(--border-soft)] flex flex-col justify-between gap-5 bg-[var(--win)]">
         <div className="space-y-2.5">
@@ -377,17 +377,18 @@ export function ProjectsView({
           </div>
         </div>
 
-        <div className="p-3.5 space-y-3.5 md:overflow-y-auto swiss-scroll md:max-h-[395px]">
+        <div className="flex-1 min-h-0 p-3.5 md:overflow-y-auto swiss-scroll">
           {filtered.length === 0 ? (
             <div className="py-10 text-center font-mono text-[11px] text-[var(--muted)]">
               No projects match “{query}”.
             </div>
           ) : (
-            filtered.map((project) => (
-              <article
-                key={project.id}
-                className="border border-[var(--border-soft)] hover:border-[var(--ink)] transition-colors bg-[var(--win)] p-3 space-y-2.5"
-              >
+            <div className="grid grid-cols-1 gap-3.5 items-start" style={{ gridTemplateColumns: "repeat(auto-fill, minmax(min(100%, 300px), 1fr))" }}>
+              {filtered.map((project) => (
+                <article
+                  key={project.id}
+                  className="border border-[var(--border-soft)] hover:border-[var(--ink)] transition-colors bg-[var(--win)] p-3 space-y-2.5"
+                >
                 <div className="flex items-baseline justify-between gap-2">
                   <div className="flex items-baseline gap-2 min-w-0">
                     <span className="font-mono text-[10px] font-bold text-[var(--muted)] shrink-0 tabular-nums">
@@ -422,7 +423,8 @@ export function ProjectsView({
                   </button>
                 </div>
               </article>
-            ))
+              ))}
+            </div>
           )}
         </div>
       </div>
@@ -432,7 +434,7 @@ export function ProjectsView({
 
 export function ProjectDetailView({ project }: { project: MockProject }) {
   return (
-    <div className="p-5 space-y-4 md:overflow-y-auto swiss-scroll md:max-h-[480px]">
+    <div className="p-5 space-y-4 md:h-full md:overflow-y-auto swiss-scroll">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-soft)] pb-3">
         <div>
           <div className="font-mono text-[10px] font-bold tracking-[0.08em] text-[var(--muted)]">
@@ -540,7 +542,7 @@ export function AboutView({
   onOpenContact: () => void;
 }) {
   return (
-    <div className="grid grid-cols-1 md:grid-cols-[190px_1fr] flex-1 min-h-0">
+    <div className="grid grid-cols-1 md:grid-cols-[190px_1fr] md:grid-rows-[minmax(0,1fr)] flex-1 min-h-0 md:h-full">
       <aside className="p-5 border-b md:border-b-0 md:border-r border-[var(--border-soft)] flex flex-col justify-between gap-6">
         <div className="space-y-2.5">
           <div className="inline-flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]">
@@ -573,7 +575,7 @@ export function AboutView({
         </div>
       </aside>
 
-      <div className="p-4 space-y-3 md:overflow-y-auto swiss-scroll md:max-h-[430px]">
+      <div className="p-4 space-y-3 md:h-full md:overflow-y-auto swiss-scroll">
         {ABOUT_SECTIONS.map((sec) => (
           <div
             key={sec.index}
@@ -690,7 +692,7 @@ export function NotesView({
         </form>
       )}
 
-      <div className="divide-y divide-[var(--border-soft)] overflow-y-auto swiss-scroll max-h-[380px]">
+      <div className="divide-y divide-[var(--border-soft)] flex-1 min-h-0 overflow-y-auto swiss-scroll">
         {notes.map((note) => (
           <article key={note.id} className="p-4 space-y-1.5">
             <div className="flex items-center justify-between gap-2 font-mono text-[9.5px] text-[var(--muted)]">
